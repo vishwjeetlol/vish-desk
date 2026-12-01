@@ -34,6 +34,8 @@ interface CrtWorkstationProps {
   onReplayBuild?: () => void;
   onSkipBuild?: () => void;
   showDeskControls: boolean;
+  mobileNativeScroll?: boolean;
+  onScrollToTop?: () => void;
   refs?: {
     bioHeaderRef: React.RefObject<HTMLDivElement | null>;
     workTabsRef: React.RefObject<HTMLDivElement | null>;
@@ -67,6 +69,8 @@ export function CrtWorkstation({
   onReplayBuild,
   onSkipBuild,
   showDeskControls,
+  mobileNativeScroll = false,
+  onScrollToTop,
   refs,
 }: CrtWorkstationProps) {
   const [clockText, setClockText] = useState("02:14 IST");
@@ -104,9 +108,17 @@ export function CrtWorkstation({
     isRevealed(key) ? "" : "outline-1 outline-dashed outline-[#171310]/30";
 
   return (
-    <div className="editorial-paper flex h-full w-full flex-col overflow-hidden text-[#171310]">
+    <div
+      className={`editorial-paper flex w-full flex-col text-[#171310] ${
+        mobileNativeScroll ? "min-h-screen" : "h-full overflow-hidden"
+      }`}
+    >
       {/* Razor-Sharp Print Folio Header (zero pill spam) */}
-      <header className="flex shrink-0 items-center justify-between border-b border-[#171310] bg-[#f2eadc] px-4 py-2.5 sm:px-8">
+      <header
+        className={`flex shrink-0 items-center justify-between border-b border-[#171310] bg-[#f2eadc]/95 px-4 py-3 backdrop-blur-sm sm:px-8 sm:py-2.5 ${
+          mobileNativeScroll ? "sticky top-0 z-30" : ""
+        }`}
+      >
         <div className="flex items-center gap-6 overflow-x-auto">
           <button
             type="button"
@@ -158,7 +170,11 @@ export function CrtWorkstation({
       </header>
 
       {/* Main Unboxed Broadsheet / Zine Spread */}
-      <main className="crt-scroll flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
+      <main
+        className={`flex-1 px-4 py-6 sm:px-8 sm:py-8 ${
+          mobileNativeScroll ? "" : "crt-scroll overflow-y-auto"
+        }`}
+      >
         <div className="mx-auto flex max-w-6xl flex-col gap-12">
           {activeTab === "workbench" && (
             <>
@@ -186,7 +202,7 @@ export function CrtWorkstation({
                       </span>
                     </div>
 
-                    <div className="text-right">
+                    <div className="text-left sm:text-right">
                       <p className="font-mono-tech text-[11px] uppercase tracking-widest text-[#5c5248]">
                         BOOKS CREDITED AS {BIO.bookCredit.toUpperCase()}
                       </p>
@@ -505,7 +521,11 @@ export function CrtWorkstation({
       {/* Minimal Hairline Editorial Footer Bar */}
       <footer
         ref={refs?.statusBarRef}
-        className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#171310] bg-[#f2eadc] px-4 py-2 font-mono-tech text-[11px] sm:px-8"
+        className={`flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[#171310] bg-[#f2eadc]/95 px-4 py-2.5 font-mono-tech text-[11px] backdrop-blur-sm sm:px-8 sm:py-2 ${
+          mobileNativeScroll
+            ? "sticky bottom-0 z-30 pb-[calc(0.6rem+env(safe-area-inset-bottom))]"
+            : ""
+        }`}
       >
         <div className="flex flex-wrap items-center gap-4">
           {showDeskControls && onZoomOut && (
@@ -515,6 +535,15 @@ export function CrtWorkstation({
               className="font-semibold uppercase tracking-wider text-[#171310] hover:text-[#cc331d]"
             >
               ← Desk
+            </button>
+          )}
+          {!showDeskControls && onScrollToTop && (
+            <button
+              type="button"
+              onClick={onScrollToTop}
+              className="font-semibold uppercase tracking-wider text-[#171310] hover:text-[#cc331d] touch-manipulation"
+            >
+              ↑ Desk
             </button>
           )}
           {showDeskControls && onReplayBuild && (

@@ -169,12 +169,14 @@ export function CrateSampleDeck({ compact = false }: CrateSampleDeckProps) {
                   const rect = e.currentTarget.getBoundingClientRect();
                   musicPlayer.seek((e.clientX - rect.left) / rect.width);
                 }}
-                className="relative h-2 flex-1 bg-[#e3d6c1]"
+                className="relative flex flex-1 items-center py-2 touch-manipulation"
               >
-                <span
-                  style={{ width: `${progressPct}%` }}
-                  className="absolute inset-y-0 left-0 bg-[#cc331d] transition-[width] duration-150"
-                />
+                <span className="relative h-2 w-full bg-[#e3d6c1]">
+                  <span
+                    style={{ width: `${progressPct}%` }}
+                    className="absolute inset-y-0 left-0 bg-[#cc331d] transition-[width] duration-150"
+                  />
+                </span>
               </button>
               <span className="font-mono-tech text-[10px] text-[#5c5248]">
                 {formatTime(playerState.duration || 42)}
@@ -266,8 +268,8 @@ export function CrateSampleDeck({ compact = false }: CrateSampleDeckProps) {
           ))}
         </div>
 
-        {/* Flush 4x2 Hairline Pad Matrix (zero rounded SaaS buttons) */}
-        <div className="grid flex-1 grid-cols-4 divide-x divide-y divide-[#171310]">
+        {/* Flush 2x4 (mobile) / 4x2 (desktop) Hairline Pad Matrix */}
+        <div className="grid flex-1 grid-cols-2 divide-x divide-y divide-[#171310] sm:grid-cols-4">
           {SAMPLE_PADS.map((pad) => {
             const isLit = !!activePads[pad.id];
             return (
@@ -276,8 +278,17 @@ export function CrateSampleDeck({ compact = false }: CrateSampleDeckProps) {
                 type="button"
                 data-cursor="pad"
                 data-pad-id={pad.id}
-                onClick={() => handlePadHit(pad.id)}
-                className={`group flex min-h-[96px] flex-col justify-between p-3 text-left transition ${
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  handlePadHit(pad.id);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handlePadHit(pad.id);
+                  }
+                }}
+                className={`group flex min-h-[82px] flex-col justify-between p-3 text-left transition select-none touch-manipulation sm:min-h-[96px] ${
                   isLit
                     ? "bg-[#cc331d] text-[#f2eadc]"
                     : "bg-transparent text-[#171310] hover:bg-[#e7dcc8]"
