@@ -3,9 +3,13 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
+  ARCHIVE_WEB_PROJECTS,
+  AUDIO_PIPELINES,
   BIO,
+  BLENDER_REELS,
   BOOKS,
   BOOKS_URL,
+  FIGMA_ITEMS,
   PROJECTS,
   ProjectEntry,
   ROTATION_TRACKS,
@@ -14,7 +18,13 @@ import { musicPlayer } from "@/lib/musicPlayer";
 import { BuildPhase, RevealedSections } from "./AgenticCursorOverlay";
 import { CrateSampleDeck } from "./CrateSampleDeck";
 
-export type CrtTab = "workbench" | "projects" | "books" | "crate";
+export type CrtTab =
+  | "workbench"
+  | "projects"
+  | "books"
+  | "blender"
+  | "lab"
+  | "crate";
 
 const FAN_STEPS = ["1", "2", "3", "5", "OFF"] as const;
 
@@ -78,6 +88,7 @@ export function CrtWorkstation({
   const [currentSongTitle, setCurrentSongTitle] = useState(
     ROTATION_TRACKS[0].songTitle
   );
+  const [selectedReelId, setSelectedReelId] = useState(BLENDER_REELS[0].id);
   const fanSpeed = FAN_STEPS[fanIndex];
 
   useEffect(() => {
@@ -100,6 +111,8 @@ export function CrtWorkstation({
 
   const selectedProject =
     PROJECTS.find((p) => p.id === selectedProjectId) ?? PROJECTS[0];
+  const selectedReel =
+    BLENDER_REELS.find((r) => r.id === selectedReelId) ?? BLENDER_REELS[0];
 
   const isRevealed = (key: keyof RevealedSections) =>
     buildPhase === "complete" || revealed[key];
@@ -113,13 +126,13 @@ export function CrtWorkstation({
         mobileNativeScroll ? "min-h-screen" : "h-full overflow-hidden"
       }`}
     >
-      {/* Razor-Sharp Print Folio Header (zero pill spam) */}
+      {/* Razor-Sharp Print Folio Header */}
       <header
         className={`flex shrink-0 items-center justify-between border-b border-[#171310] bg-[#f2eadc]/95 px-4 py-3 backdrop-blur-sm sm:px-8 sm:py-2.5 ${
           mobileNativeScroll ? "sticky top-0 z-30" : ""
         }`}
       >
-        <div className="flex items-center gap-6 overflow-x-auto">
+        <div className="flex items-center gap-5 overflow-x-auto">
           <button
             type="button"
             onClick={() => setActiveTab("workbench")}
@@ -132,7 +145,7 @@ export function CrtWorkstation({
           </button>
 
           <nav
-            className="flex items-center gap-5"
+            className="flex items-center gap-4 sm:gap-5"
             aria-label="Editorial sections"
           >
             {(
@@ -140,6 +153,8 @@ export function CrtWorkstation({
                 { id: "workbench", label: "Index" },
                 { id: "projects", label: "Work" },
                 { id: "books", label: "Books" },
+                { id: "blender", label: "3D Reels" },
+                { id: "lab", label: "Figma & Tools" },
                 { id: "crate", label: "2 AM Tape" },
               ] as const
             ).map((tab) => {
@@ -191,7 +206,6 @@ export function CrtWorkstation({
                   }}
                   transition={{ duration: 0.4, ease: "easeOut" }}
                 >
-                  {/* Masthead Row */}
                   <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#171310] pb-3">
                     <div className="flex items-baseline gap-4">
                       <h1 className="font-display text-[clamp(3.6rem,9vw,7.2rem)] font-bold leading-[0.86] tracking-tighter text-[#171310]">
@@ -212,9 +226,7 @@ export function CrtWorkstation({
                     </div>
                   </div>
 
-                  {/* Asymmetric 12-Col Editorial Lead */}
                   <div className="grid border-b border-[#171310] lg:grid-cols-12">
-                    {/* Left 7 Cols: Giant Italic Tagline + Hairline Discipline Ledger */}
                     <div className="flex flex-col justify-between gap-6 border-b border-[#171310] py-6 lg:col-span-7 lg:border-r lg:border-b-0 lg:pr-8">
                       <p className="font-display text-2xl italic leading-snug text-[#171310] sm:text-3xl">
                         {BIO.tagline}
@@ -237,7 +249,6 @@ export function CrtWorkstation({
                       </div>
                     </div>
 
-                    {/* Right 5 Cols: Literary About Column + Plain Underlined Links */}
                     <div className="flex flex-col justify-between gap-6 py-6 lg:col-span-5 lg:pl-8">
                       <div>
                         <p className="font-mono-tech mb-2 text-[10px] uppercase tracking-widest text-[#cc331d]">
@@ -266,7 +277,7 @@ export function CrtWorkstation({
                 </motion.div>
               </section>
 
-              {/* 2. STANDING BOOKSHELF CATALOGUE (5 Flush-Ruled Spine Jackets) */}
+              {/* 2. STANDING BOOKSHELF CATALOGUE */}
               <section
                 ref={refs?.booksRowRef}
                 className={`relative ${wireClass("books")}`}
@@ -313,7 +324,6 @@ export function CrtWorkstation({
                         className="group flex flex-col justify-between transition hover:bg-[#e7dcc8]"
                       >
                         <div>
-                          {/* Physical Spine-Color Jacket Block */}
                           <div
                             style={{
                               backgroundColor: book.spineColor,
@@ -372,9 +382,13 @@ export function CrtWorkstation({
                         काम
                       </span>
                     </div>
-                    <span className="font-mono-tech text-[11px] uppercase text-[#5c5248]">
-                      WALL POSTER INDEX · 01–04
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("projects")}
+                      className="font-mono-tech text-[11px] uppercase underline decoration-[#cc331d] underline-offset-4 hover:text-[#cc331d]"
+                    >
+                      All {ARCHIVE_WEB_PROJECTS.length} live sites &amp; PDFs →
+                    </button>
                   </div>
 
                   <ProjectMonographSpread
@@ -386,7 +400,52 @@ export function CrtWorkstation({
                 </motion.div>
               </section>
 
-              {/* 4. 2 AM HEAVY ROTATION — REAL AUDIO + BEAT SKETCHPAD */}
+              {/* 4. QUICK ARCHIVE STRIPS: 3D REELS + FIGMA & TOOLS */}
+              <section className="grid gap-6 border-y border-[#171310] py-6 lg:grid-cols-2">
+                <div className="flex flex-col justify-between gap-3 lg:border-r lg:border-[#171310]/30 lg:pr-6">
+                  <div>
+                    <p className="font-mono-tech text-[10px] uppercase tracking-widest text-[#cc331d]">
+                      BLENDER &amp; GLB SCREENING ROOM
+                    </p>
+                    <h3 className="font-display mt-1 text-2xl font-bold">
+                      {BLENDER_REELS.length} Rendered 3D Reels
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#5c5248]">
+                      Delhi Hauz Khas Metro, 3 AM Chai Stall, Analog Internet Room, Vinyl Dome Vault, Taj Sunset, and standalone character/hardware turntables.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("blender")}
+                    className="self-start border border-[#171310] bg-[#171310] px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#f2eadc] transition hover:border-[#cc331d] hover:bg-[#cc331d]"
+                  >
+                    Open 3D Screening Room →
+                  </button>
+                </div>
+
+                <div className="flex flex-col justify-between gap-3">
+                  <div>
+                    <p className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1d3b8b]">
+                      FIGMA + AUDIO PIPELINES
+                    </p>
+                    <h3 className="font-display mt-1 text-2xl font-bold">
+                      {FIGMA_ITEMS.length} Figma Files &amp; {AUDIO_PIPELINES.length} Audio Tools
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#5c5248]">
+                      Portfolio &amp; zine Figma boards, Mine Safety Figma Make prototypes, Spotify/Universal Transcribers, and Genius-YT + TTS tools.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("lab")}
+                    className="self-start border border-[#171310] bg-[#171310] px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#f2eadc] transition hover:border-[#1d3b8b] hover:bg-[#1d3b8b]"
+                  >
+                    Inspect Figma &amp; Tools →
+                  </button>
+                </div>
+              </section>
+
+              {/* 5. 2 AM HEAVY ROTATION */}
               <section
                 ref={refs?.crateDeckRef}
                 className={`relative ${wireClass("crate")}`}
@@ -421,7 +480,7 @@ export function CrtWorkstation({
 
           {/* DEDICATED WORK TAB */}
           {activeTab === "projects" && (
-            <section className="space-y-4">
+            <section className="space-y-8">
               <div className="flex items-baseline justify-between border-b-2 border-[#171310] pb-3">
                 <h2 className="font-display text-4xl font-bold">
                   Selected Work{" "}
@@ -430,15 +489,74 @@ export function CrtWorkstation({
                   </span>
                 </h2>
                 <span className="font-mono-tech text-xs text-[#5c5248]">
-                  01 — 04
+                  01 — 04 FLAGSHIP · {ARCHIVE_WEB_PROJECTS.length} LIVE ARCHIVE
                 </span>
               </div>
+
               <ProjectMonographSpread
                 projects={PROJECTS}
                 selectedProject={selectedProject}
                 onSelect={setSelectedProjectId}
                 hasImage={!!availableImages[selectedProject.id]}
               />
+
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-display text-2xl font-bold">
+                    Full Live Web &amp; Interactive Index
+                  </h3>
+                  <span className="font-mono-tech text-[11px] uppercase text-[#5c5248]">
+                    VERCEL · NETLIFY · MAGAZINE PDF
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 border-t border-l border-[#171310] sm:grid-cols-2 lg:grid-cols-3">
+                  {ARCHIVE_WEB_PROJECTS.map((item) => (
+                    <div
+                      key={item.id}
+                      className="flex flex-col justify-between gap-3 border-r border-b border-[#171310] p-4 transition hover:bg-[#e7dcc8]"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 font-mono-tech text-[10px] uppercase tracking-widest text-[#cc331d]">
+                          <span>{item.category}</span>
+                        </div>
+                        <h4 className="font-display mt-1 text-lg font-bold leading-snug">
+                          {item.title}
+                        </h4>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#5c5248]">
+                          {item.summary}
+                        </p>
+                      </div>
+
+                      <div className="space-y-2 border-t border-[#171310]/20 pt-2.5">
+                        <p className="font-mono-tech text-[10px] uppercase text-[#5c5248]">
+                          {item.stack}
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="border border-[#171310] bg-[#171310] px-2.5 py-1 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#f2eadc] transition hover:border-[#cc331d] hover:bg-[#cc331d]"
+                          >
+                            Open Live ↗
+                          </a>
+                          {item.pdfUrl && (
+                            <a
+                              href={item.pdfUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="border border-[#171310] px-2.5 py-1 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#171310] transition hover:bg-[#171310] hover:text-[#f2eadc]"
+                            >
+                              Magazine PDF ↗
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </section>
           )}
 
@@ -494,6 +612,190 @@ export function CrtWorkstation({
                     </div>
                   </a>
                 ))}
+              </div>
+            </section>
+          )}
+
+          {/* DEDICATED 3D / BLENDER REELS TAB */}
+          {activeTab === "blender" && (
+            <section className="space-y-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[#171310] pb-3">
+                <h2 className="font-display text-4xl font-bold">
+                  Blender &amp; 3D Reels{" "}
+                  <span className="font-devanagari text-3xl font-normal text-[#cc331d]">
+                    दृश्य
+                  </span>
+                </h2>
+                <span className="font-mono-tech text-xs text-[#5c5248]">
+                  {BLENDER_REELS.length} SCREENING REELS · BLENDER / GLB
+                </span>
+              </div>
+
+              {/* Screening Room Stage */}
+              <div className="grid border border-[#171310] lg:grid-cols-12">
+                <div className="border-b border-[#171310] bg-[#14110e] lg:col-span-8 lg:border-r lg:border-b-0">
+                  <video
+                    key={selectedReel.videoSrc}
+                    src={selectedReel.videoSrc}
+                    controls
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="aspect-video w-full bg-black object-contain"
+                  />
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#f2eadc]/20 bg-[#171310] px-4 py-3 text-[#f2eadc]">
+                    <div>
+                      <p className="font-mono-tech text-[10px] uppercase tracking-widest text-[#e09a1e]">
+                        {selectedReel.category} · {selectedReel.stack}
+                      </p>
+                      <h3 className="font-display text-xl font-bold">
+                        {selectedReel.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-[#f2eadc]/80">
+                        {selectedReel.summary}
+                      </p>
+                    </div>
+                    <a
+                      href={selectedReel.videoSrc}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="border border-[#f2eadc]/40 px-3 py-1 font-mono-tech text-[10px] uppercase tracking-wider hover:bg-[#cc331d]"
+                    >
+                      Raw MP4 ↗
+                    </a>
+                  </div>
+                </div>
+
+                {/* Reel Selector List */}
+                <div className="max-h-[460px] divide-y divide-[#171310] overflow-y-auto lg:col-span-4">
+                  {BLENDER_REELS.map((reel, idx) => {
+                    const active = reel.id === selectedReel.id;
+                    return (
+                      <button
+                        key={reel.id}
+                        type="button"
+                        onClick={() => setSelectedReelId(reel.id)}
+                        className={`flex w-full flex-col gap-0.5 px-3.5 py-2.5 text-left transition ${
+                          active
+                            ? "bg-[#171310] text-[#f2eadc]"
+                            : "hover:bg-[#e7dcc8]"
+                        }`}
+                      >
+                        <span
+                          className={`font-mono-tech text-[10px] uppercase tracking-widest ${
+                            active ? "text-[#e09a1e]" : "text-[#5c5248]"
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, "0")} / {reel.category}
+                        </span>
+                        <span className="font-display text-sm font-bold leading-snug">
+                          {reel.title}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* DEDICATED FIGMA & AUDIO TOOLS TAB */}
+          {activeTab === "lab" && (
+            <section className="space-y-10">
+              {/* Figma Design & Make */}
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[#171310] pb-3">
+                  <h2 className="font-display text-4xl font-bold">
+                    Figma Boards &amp; Prototypes{" "}
+                    <span className="font-devanagari text-3xl font-normal text-[#1d3b8b]">
+                      आराखडे
+                    </span>
+                  </h2>
+                  <span className="font-mono-tech text-xs text-[#5c5248]">
+                    4 DESIGN FILES · 5 FIGMA MAKE SCREENS
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 border-t border-l border-[#171310] sm:grid-cols-2 lg:grid-cols-3">
+                  {FIGMA_ITEMS.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex flex-col justify-between border-r border-b border-[#171310] transition hover:bg-[#e7dcc8]"
+                    >
+                      <div>
+                        {item.previewImage && (
+                          <div className="border-b border-[#171310] bg-[#14110e]">
+                            <img
+                              src={item.previewImage}
+                              alt={item.title}
+                              className="h-40 w-full object-cover object-top"
+                            />
+                          </div>
+                        )}
+                        <div className="p-4">
+                          <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#cc331d]">
+                            {item.kind}
+                          </span>
+                          <h3 className="font-display mt-1 text-lg font-bold leading-snug group-hover:text-[#cc331d]">
+                            {item.title}
+                          </h3>
+                          <p className="mt-1.5 text-xs leading-relaxed text-[#5c5248]">
+                            {item.summary}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="border-t border-[#171310]/20 px-4 py-2 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#5c5248] group-hover:bg-[#171310] group-hover:text-[#f2eadc]">
+                        Open in Figma ↗
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {/* Audio & Extraction Pipelines */}
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[#171310] pb-3">
+                  <h2 className="font-display text-3xl font-bold">
+                    Audio &amp; Extraction Pipelines{" "}
+                    <span className="font-devanagari text-2xl font-normal text-[#cc331d]">
+                      ध्वनी
+                    </span>
+                  </h2>
+                  <span className="font-mono-tech text-xs text-[#5c5248]">
+                    PYTHON · WHISPER · TTS
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 divide-y divide-[#171310] border-y border-[#171310] md:grid-cols-2 md:divide-x md:divide-y-0">
+                  {AUDIO_PIPELINES.map((tool) => (
+                    <a
+                      key={tool.id}
+                      href={tool.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex flex-col justify-between gap-4 p-5 transition hover:bg-[#e7dcc8]"
+                    >
+                      <div>
+                        <p className="font-mono-tech text-[10px] uppercase tracking-widest text-[#1d3b8b]">
+                          {tool.stack}
+                        </p>
+                        <h3 className="font-display mt-1 text-xl font-bold group-hover:text-[#cc331d]">
+                          {tool.title}
+                        </h3>
+                        <p className="mt-2 text-xs leading-relaxed text-[#5c5248]">
+                          {tool.summary}
+                        </p>
+                      </div>
+                      <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider underline decoration-[#171310]/40 underline-offset-4 group-hover:text-[#cc331d]">
+                        Inspect on GitHub ↗
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </section>
           )}
@@ -702,14 +1004,26 @@ function ProjectMonographSpread({
                 {selectedProject.medium}
               </p>
             </div>
-            <a
-              href={selectedProject.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block self-start border border-[#171310] bg-[#171310] px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#f2eadc] transition hover:bg-[#cc331d] hover:border-[#cc331d]"
-            >
-              Visit live site ↗
-            </a>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={selectedProject.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block border border-[#171310] bg-[#171310] px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#f2eadc] transition hover:border-[#cc331d] hover:bg-[#cc331d]"
+              >
+                Visit live site ↗
+              </a>
+              {selectedProject.pdfUrl && (
+                <a
+                  href={selectedProject.pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block border border-[#171310] px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#171310] transition hover:bg-[#171310] hover:text-[#f2eadc]"
+                >
+                  {selectedProject.pdfLabel ?? "Read PDF ↗"}
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>
