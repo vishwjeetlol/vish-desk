@@ -411,7 +411,7 @@ export function CrtWorkstation({
                       {BLENDER_REELS.length} Rendered 3D Reels
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-[#5c5248]">
-                      Delhi Hauz Khas Metro, 3 AM Chai Stall, Analog Internet Room, Vinyl Dome Vault, Taj Sunset, and standalone character/hardware turntables.
+                      Delhi Hauz Khas Metro, Analog Internet Room, Vinyl Dome Vault, Taj Sunset, and standalone character/hardware turntables.
                     </p>
                   </div>
                   <button
@@ -637,6 +637,8 @@ export function CrtWorkstation({
                   <video
                     key={selectedReel.videoSrc}
                     src={selectedReel.videoSrc}
+                    poster={selectedReel.posterSrc}
+                    preload="metadata"
                     controls
                     autoPlay
                     muted
@@ -732,6 +734,8 @@ export function CrtWorkstation({
                             <img
                               src={item.previewImage}
                               alt={item.title}
+                              loading="lazy"
+                              decoding="async"
                               className="h-40 w-full object-cover object-top"
                             />
                           </div>
@@ -959,6 +963,8 @@ function ProjectMonographSpread({
             <img
               src={selectedProject.imagePath}
               alt={selectedProject.title}
+              loading="lazy"
+              decoding="async"
               className="h-64 w-full object-cover object-top sm:h-72"
             />
           ) : (

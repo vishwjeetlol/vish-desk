@@ -78,6 +78,8 @@ export function PortfolioApp({ availableImages }: PortfolioAppProps) {
             <img
               src="/desk-scene.jpg"
               alt="Vish's 2 AM bedroom desk"
+              fetchPriority="high"
+              decoding="async"
               className="h-full w-full object-cover"
               draggable={false}
             />

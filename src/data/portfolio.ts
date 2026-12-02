@@ -275,6 +275,7 @@ export interface BlenderReelEntry {
   title: string;
   category: "Diorama" | "Y2K & Showroom" | "Character & GLB";
   videoSrc: string;
+  posterSrc: string;
   stack: string;
   summary: string;
 }
@@ -285,22 +286,16 @@ export const BLENDER_REELS: BlenderReelEntry[] = [
     title: "Delhi Underground Metro (Hauz Khas)",
     category: "Diorama",
     videoSrc: "/videos/delhi-metro.mp4",
+    posterSrc: "/videos/posters/delhi-metro.jpg",
     stack: "Blender Python · EEVEE · DMRC Soundscape",
-    summary: "4K denoised underground station diorama with announcements, door beeps, and VVVF whine.",
-  },
-  {
-    id: "cyber-chai-stall",
-    title: "Cyber-Dhaba \"Chai Stall at 3 AM\"",
-    category: "Diorama",
-    videoSrc: "/videos/cyber-chai-stall.mp4",
-    stack: "Blender Cycles/EEVEE · PIL Devanagari Signage",
-    summary: "Late-night isometric chai stall, Kaali-Peeli taxi, weathered Hindi signs, and shader tests.",
+    summary: "Underground station diorama with announcements, door beeps, and VVVF whine.",
   },
   {
     id: "analog-internet-room",
     title: "Analog Internet Room",
     category: "Diorama",
     videoSrc: "/videos/analog-internet-room.mp4",
+    posterSrc: "/videos/posters/analog-internet-room.jpg",
     stack: "Blender Python · Night Flythrough",
     summary: "Nostalgic CRT workstation bedroom diorama with vinyl posters and sunset balcony.",
   },
@@ -309,6 +304,7 @@ export const BLENDER_REELS: BlenderReelEntry[] = [
     title: "Vinyl Dome Vault",
     category: "Diorama",
     videoSrc: "/videos/vinyl-dome-vault.mp4",
+    posterSrc: "/videos/posters/vinyl-dome-vault.jpg",
     stack: "Blender Python · Corkscrew Camera",
     summary: "Procedural architectural vinyl vault with spiraling camera orbit.",
   },
@@ -317,6 +313,7 @@ export const BLENDER_REELS: BlenderReelEntry[] = [
     title: "Y2K Taj Sunset Showcase",
     category: "Y2K & Showroom",
     videoSrc: "/videos/y2k-taj-sunset.mp4",
+    posterSrc: "/videos/posters/y2k-taj-sunset.jpg",
     stack: "Blender 3D · Sunset Lighting",
     summary: "Stylized Y2K golden-hour character and backdrop showcase.",
   },
@@ -325,6 +322,7 @@ export const BLENDER_REELS: BlenderReelEntry[] = [
     title: "Bombay Dusk Coupe",
     category: "Y2K & Showroom",
     videoSrc: "/videos/bombay-dusk-coupe.mp4",
+    posterSrc: "/videos/posters/bombay-dusk-coupe.jpg",
     stack: "Blender · GLB Vehicle Study",
     summary: "Automotive dusk lighting and clearcoat shader turntable.",
   },
@@ -333,6 +331,7 @@ export const BLENDER_REELS: BlenderReelEntry[] = [
     title: "Sharper Image CD Tower Orbit",
     category: "Y2K & Showroom",
     videoSrc: "/videos/cd-tower-orbit.mp4",
+    posterSrc: "/videos/posters/cd-tower-orbit.jpg",
     stack: "Blender · Mechanical Asset",
     summary: "3D motorized 100-CD rack companion render for the Y2K hardware web study.",
   },
@@ -341,6 +340,7 @@ export const BLENDER_REELS: BlenderReelEntry[] = [
     title: "Y2K Cyber Showroom",
     category: "Y2K & Showroom",
     videoSrc: "/videos/y2k-cyber-showroom.mp4",
+    posterSrc: "/videos/posters/y2k-cyber-showroom.jpg",
     stack: "Blender EEVEE · Turntable",
     summary: "Standalone retro-futurist exhibition space turntable.",
   },
@@ -349,6 +349,7 @@ export const BLENDER_REELS: BlenderReelEntry[] = [
     title: "GTA Y2K Character",
     category: "Character & GLB",
     videoSrc: "/videos/gta-y2k-character.mp4",
+    posterSrc: "/videos/posters/gta-y2k-character.jpg",
     stack: "Blender · Character Mesh",
     summary: "Stylized early-2000s GTA-inspired character sculpture turntable.",
   },
@@ -357,6 +358,7 @@ export const BLENDER_REELS: BlenderReelEntry[] = [
     title: "Reading Character (Animated GLB)",
     category: "Character & GLB",
     videoSrc: "/videos/reading-character.mp4",
+    posterSrc: "/videos/posters/reading-character.jpg",
     stack: "Blender · Rigged GLB",
     summary: "Animated reading character model exported for web & book showcases.",
   },
@@ -365,6 +367,7 @@ export const BLENDER_REELS: BlenderReelEntry[] = [
     title: "Stylized Avatar (Thumbs Up)",
     category: "Character & GLB",
     videoSrc: "/videos/stylized-avatar.mp4",
+    posterSrc: "/videos/posters/stylized-avatar.jpg",
     stack: "Blender · GLB Asset",
     summary: "Low-poly stylized avatar experiment turntable.",
   },
@@ -373,6 +376,7 @@ export const BLENDER_REELS: BlenderReelEntry[] = [
     title: "Sen-Style Room-Light Portrait",
     category: "Character & GLB",
     videoSrc: "/videos/sen-portrait.mp4",
+    posterSrc: "/videos/posters/sen-portrait.jpg",
     stack: "Blender · GLB Portrait",
     summary: "3D room-light portrait mesh used in the Sen 3D résumé build.",
   },
@@ -393,7 +397,7 @@ export const FIGMA_ITEMS: FigmaEntry[] = [
     title: "Portfolio Exploration (01–05)",
     kind: "Design File",
     url: "https://www.figma.com/design/bfPvNVwOVQnbsiHD9xLbfJ/Untitled?m=auto&t=IRvSxJEeppeN2JX9-6",
-    previewImage: "/figma/after-midnight-desk.png",
+    previewImage: "/figma/after-midnight-desk.jpg",
     summary: "5 concepts: Pop Magazine, Sticker Desk, Club Disc, Bedroom OS, and After-Midnight Photographic Desk.",
   },
   {
@@ -401,7 +405,7 @@ export const FIGMA_ITEMS: FigmaEntry[] = [
     title: "Y2K Pop Zine Spread (Printable Artwork)",
     kind: "Design File",
     url: "https://www.figma.com/design/UpOJx1XSHeIGmy1W0kws0l/Untitled?m=auto&t=IRvSxJEeppeN2JX9-6",
-    previewImage: "/figma/y2k-pop-zine.png",
+    previewImage: "/figma/y2k-pop-zine.jpg",
     summary: "Printable double-page zine spread combining notebook diary scraps and chrome shard typography.",
   },
   {
@@ -409,7 +413,7 @@ export const FIGMA_ITEMS: FigmaEntry[] = [
     title: "Chatpata Indian — UI Kit & Mood Board",
     kind: "Design File",
     url: "https://www.figma.com/design/WdcVuodrusNLOi4oXe0zWm/Untitled?m=auto&t=IRvSxJEeppeN2JX9-6",
-    previewImage: "/figma/chatpata-indian.png",
+    previewImage: "/figma/chatpata-indian.jpg",
     summary: "Desi-kitsch visual mood board and reusable UI component kit.",
   },
   {
@@ -417,7 +421,7 @@ export const FIGMA_ITEMS: FigmaEntry[] = [
     title: "Heart Health Explorer (Desktop & Mobile)",
     kind: "Design File",
     url: "https://www.figma.com/design/8zdPfuvq6snv4cPuZkltuU/Untitled?node-id=0-1&p=f&t=RAQ0Fri7TtbB9mcx-0",
-    previewImage: "/figma/heart-health-explorer.png",
+    previewImage: "/figma/heart-health-explorer.jpg",
     summary: "Clinical biomarker input workspace with learning mode across desktop and mobile.",
   },
   {

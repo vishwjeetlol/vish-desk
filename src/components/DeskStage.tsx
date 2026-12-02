@@ -58,7 +58,9 @@ export function DeskStage({
   const crateDeckRef = useRef<HTMLDivElement>(null);
   const statusBarRef = useRef<HTMLDivElement>(null);
 
-  const [scrollPct, setScrollPct] = useState(0);
+  const [propsInteractive, setPropsInteractive] = useState(true);
+  const [insideCrtInteractive, setInsideCrtInteractive] = useState(false);
+  const [showScrollHint, setShowScrollHint] = useState(true);
   const [buildPhase, setBuildPhase] = useState<BuildPhase>("blueprint");
   const [revealed, setRevealed] = useState<RevealedSections>({
     bio: false,
@@ -95,9 +97,9 @@ export function DeskStage({
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
-    mass: 0.45,
+    stiffness: 220,
+    damping: 30,
+    mass: 0.3,
   });
 
   // Desk zoom: scale(1) at 0% -> scale(3.4) at 85% scroll
@@ -136,7 +138,13 @@ export function DeskStage({
   };
 
   useMotionValueEvent(smoothProgress, "change", (latest) => {
-    setScrollPct(latest);
+    const nextProps = latest <= 0.35;
+    const nextInside = latest >= 0.55;
+    const nextHint = latest < 0.15;
+    setPropsInteractive((prev) => (prev === nextProps ? prev : nextProps));
+    setInsideCrtInteractive((prev) => (prev === nextInside ? prev : nextInside));
+    setShowScrollHint((prev) => (prev === nextHint ? prev : nextHint));
+
     if (latest >= 0.42) {
       wasEnteredRef.current = true;
       if (fontsReady && !hasTriggeredBuildRef.current) {
@@ -151,19 +159,26 @@ export function DeskStage({
 
   // Also trigger if fonts become ready while already past 42%
   useEffect(() => {
-    if (fontsReady && scrollPct >= 0.42 && !hasTriggeredBuildRef.current) {
+    if (fontsReady && smoothProgress.get() >= 0.42 && !hasTriggeredBuildRef.current) {
       triggerAgenticBuild();
     }
-  }, [fontsReady, scrollPct]);
+  }, [fontsReady, smoothProgress]);
 
   const scrollToEnter = (onAfter?: () => void) => {
     if (onAfter) onAfter();
-    if (fontsReady) {
-      triggerAgenticBuild();
-    } else {
-      hasTriggeredBuildRef.current = true;
-      setBuildPhase("building");
-    }
+    hasTriggeredBuildRef.current = true;
+    wasEnteredRef.current = true;
+    setPropsInteractive(false);
+    setInsideCrtInteractive(true);
+    setShowScrollHint(false);
+    setBuildPhase("complete");
+    setRevealed({
+      bio: true,
+      books: true,
+      projects: true,
+      crate: true,
+      taskbar: true,
+    });
     const el = stageContainerRef.current;
     if (!el) return;
     const targetTop = el.offsetTop + el.offsetHeight - window.innerHeight;
@@ -179,9 +194,6 @@ export function DeskStage({
     setKeyClackFlash(true);
     window.setTimeout(() => setKeyClackFlash(false), 160);
   };
-
-  const propsInteractive = scrollPct <= 0.25;
-  const insideCrtInteractive = scrollPct >= 0.92;
 
   return (
     <div ref={stageContainerRef} className="relative h-[260vh] bg-[#18130e]">
@@ -267,6 +279,8 @@ export function DeskStage({
           <img
             src="/desk-scene.jpg"
             alt="2000s bedroom creative workstation desk"
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover"
             draggable={false}
           />
@@ -501,7 +515,7 @@ export function DeskStage({
         </motion.div>
 
         {/* Subtle Desk Scroll Indicator at 0%-15% */}
-        {scrollPct < 0.15 && (
+        {showScrollHint && (
           <div className="font-mono-tech pointer-events-none absolute bottom-4 left-1/2 z-30 -translate-x-1/2 rounded-[2px] border border-[#f2a93b]/25 bg-[#110e0b]/85 px-3.5 py-1 text-[11px] tracking-wider text-[#e8dcc6] backdrop-blur-sm">
             SCROLL INTO THE CRT · OR POKE AROUND THE DESK
           </div>
