@@ -75,6 +75,7 @@ export function DeskStage({
   const [fontsReady, setFontsReady] = useState(false);
   const hasTriggeredBuildRef = useRef(false);
   const wasEnteredRef = useRef(false);
+  const enteringViaClickRef = useRef(false);
 
   // Gate build start on document.fonts.ready
   useEffect(() => {
@@ -138,6 +139,14 @@ export function DeskStage({
   };
 
   useMotionValueEvent(smoothProgress, "change", (latest) => {
+    if (enteringViaClickRef.current) {
+      if (latest >= 0.55) {
+        enteringViaClickRef.current = false;
+      } else {
+        return;
+      }
+    }
+
     const nextProps = latest <= 0.35;
     const nextInside = latest >= 0.55;
     const nextHint = latest < 0.15;
@@ -166,6 +175,7 @@ export function DeskStage({
 
   const scrollToEnter = (onAfter?: () => void) => {
     if (onAfter) onAfter();
+    enteringViaClickRef.current = true;
     hasTriggeredBuildRef.current = true;
     wasEnteredRef.current = true;
     setPropsInteractive(false);
